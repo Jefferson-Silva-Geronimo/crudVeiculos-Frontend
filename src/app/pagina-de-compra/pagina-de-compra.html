@@ -1,0 +1,46 @@
+<div class="pagina-compra-geral">
+  <div class="detalhes-container">
+
+    <h2 class="titulo-pagina">Detalhes do Veículo</h2>
+
+    <div class="card-detalhes">
+      <div class="linha">
+        <span class="label">ID:</span>
+        <span class="valor">{{ veiculo?.id }}</span>
+      </div>
+
+      <div class="linha">
+        <span class="label">Marca:</span>
+        <span class="valor">{{ veiculo?.marca }}</span>
+      </div>
+
+      <div class="linha">
+        <span class="label">Modelo:</span>
+        <span class="valor">{{ veiculo?.modelo }}</span>
+      </div>
+
+      <div class="linha">
+        <span class="label">Ano:</span>
+        <span class="valor">{{ veiculo?.ano }}</span>
+      </div>
+
+      <div class="linha">
+        <span class="label">Placa:</span>
+        <span class="valor">{{ veiculo?.placa }}</span>
+      </div>
+
+      <div class="linha">
+        <span class="label">Preço:</span>
+        <span class="valor preco">R$ {{ veiculo?.preco }}</span>
+      </div>
+
+      <div class="linha">
+        <span class="label">Status:</span>
+        <span class="valor status">{{ veiculo?.status }}</span>
+      </div>
+    </div>
+
+    <button class="btn-comprar" (click)="comprar()">Comprar</button>
+
+  </div>
+</div>

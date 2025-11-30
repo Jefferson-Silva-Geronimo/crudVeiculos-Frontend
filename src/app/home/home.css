@@ -1,0 +1,91 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.geral {
+  min-height: calc(100vh - 80px);
+  background: #f4f7fc;
+  padding: 20px;
+  font-family: "Arial", sans-serif;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.conteudo-veiculo {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid #e6eef5;
+  box-shadow: 0 6px 16px rgba(67, 127, 217, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.25s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.conteudo-veiculo:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 22px rgba(67, 127, 217, 0.2);
+  border-color: #A7CCDB;
+}
+
+.conteudo-veiculo > div {
+  font-size: 15px;
+  color: #333;
+  font-weight: 500;
+}
+
+.conteudo-veiculo-id {
+  font-weight: bold;
+  color: #4350D9;
+}
+
+.conteudo-veiculo-preco {
+  font-weight: bold;
+  color: #43D9A1;
+  margin-top: 6px;
+}
+
+.conteudo-veiculo-status {
+  font-style: italic;
+  color: #43AED9;
+}
+
+.brn-pagina-de-compra {
+  margin-top: 12px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #437FD9, #43AED9);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.brn-pagina-de-compra:hover {
+  background: linear-gradient(135deg, #43D9D4, #43AED9);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(67, 127, 217, 0.3);
+}
+
+@media (max-width: 480px) {
+  .conteudo-veiculo {
+    padding: 16px;
+  }
+
+  .brn-pagina-de-compra {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+}

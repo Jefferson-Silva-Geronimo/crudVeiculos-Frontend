@@ -1,0 +1,17 @@
+<div class="geral">
+    <div class="container">
+      @for (veiculo of listaVeiculos; track veiculo) {
+        <div class="conteudo-veiculo">
+          <div class="conteudo-veiculo-id">ID: {{ veiculo.id }}</div>
+          <div class="conteudo-veiculo-marca">Marca: {{ veiculo.marca }}</div>
+          <div class="conteudo-veiculo-modelo">Modelo: {{ veiculo.modelo }}</div>
+          <div class="conteudo-veiculo-ano">Ano: {{ veiculo.ano }}</div>
+          <div class="conteudo-veiculo-placa">Placa: {{ veiculo.placa }}</div>
+          <div class="conteudo-veiculo-preco">Preço: R$ {{ veiculo.preco }}</div>
+          <div class="conteudo-veiculo-status">Status: {{ veiculo.status }}</div>
+
+          <button class="brn-pagina-de-compra" (click)="detalhesVeiculo(veiculo.id)">Detalhes do veiculo</button>
+        </div>
+      }
+    </div>
+</div>

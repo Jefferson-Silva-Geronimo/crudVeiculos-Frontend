@@ -1,0 +1,35 @@
+<div class="geral">
+  <div class="container">
+    <h1 class="nome-form">{{titulo}}</h1>
+    <form class="form" [formGroup]="form" (ngSubmit)="submite()">
+      <label *ngIf="veiculoId" for="input-id">ID</label>
+      <input *ngIf="veiculoId" type="text" class="input-id" placeholder="Digite o ID" formControlName="id" readonly>
+
+      <label for="input-marca">Marca</label>
+      <input type="text" class="input-marca" placeholder="Digite a marca" formControlName="marca">
+
+      <label for="input-modelo">Modelo</label>
+      <input type="text" class="input-modelo" placeholder="Digite o modelo" formControlName="modelo">
+
+      <label for="input-ano">Ano</label>
+      <input type="number" class="input-ano" placeholder="Digite o ano" formControlName="ano">
+
+      <label for="input-placa">Placa</label>
+      <input type="text" class="input-placa" placeholder="Digite a placa" formControlName="placa">
+
+      <label for="input-preco">Preco</label>
+      <input type="number" class="input-preco" placeholder="Digite o preço" formControlName="preco">
+
+      <label for="input-status">Status</label>
+      <select name="input-status" id="input-status" class="input-status" formControlName="status">
+        <option value="" disabled selected>Selecione</option>
+        <option value="DISPONIVEL">Disponível</option>
+        <option value="VENDIDO">Vendido</option>
+      </select>
+
+      <button type="submit" class="btn-submit" [disabled]="form.invalid">
+        Salvar
+      </button>
+    </form>
+  </div>
+</div>

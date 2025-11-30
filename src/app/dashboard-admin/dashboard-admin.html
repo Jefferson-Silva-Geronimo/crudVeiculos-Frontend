@@ -1,0 +1,68 @@
+<div class="geral">
+  <div class="nav-btn">
+    <button class="btn-veiculos" (click)="selecionarSecao('veiculos')">Veículos</button>
+    <button class="btn-clientes" (click)="selecionarSecao('clientes')">Clientes</button>
+    <button class="btn-vendas" (click)="selecionarSecao('vendas')">Vendas</button>
+  </div>
+
+  @if(secaoAtual === 'veiculos') {
+    <button class="btn-incluir" [routerLink]="['/dashboard/incluir']">Incluir</button>
+
+    <div class="container">
+      @for (veiculo of listaVeiculos; track veiculo) {
+        <div class="conteudo-veiculo">
+          <div class="conteudo-veiculo-id">ID: {{ veiculo.id }}</div>
+          <div class="conteudo-veiculo-marca">Marca: {{ veiculo.marca }}</div>
+          <div class="conteudo-veiculo-modelo">Modelo: {{ veiculo.modelo }}</div>
+          <div class="conteudo-veiculo-ano">Ano: {{ veiculo.ano }}</div>
+          <div class="conteudo-veiculo-placa">Placa: {{ veiculo.placa }}</div>
+          <div class="conteudo-veiculo-preco">Preço: R$ {{ veiculo.preco }}</div>
+          <div class="conteudo-veiculo-status">Status: {{ veiculo.status }}</div>
+
+          <button class="btn-editar" [routerLink]="['/dashboard/edicao', veiculo.id]">Editar</button>
+          <button class="btn-excluir" (click)="excluirVeiculo(veiculo.id)">Excluir</button>
+        </div>
+      }
+    </div>
+  }
+
+  @if(secaoAtual === 'clientes') {
+    <div class="container-clientes">
+      @for (cliente of listaClientes; track cliente){
+        <div class="conteudo-cliente">
+          <div class="conteudo-cliente-id">ID: {{cliente.id}}</div>
+          <div class="conteudo-cliente-nome">nome: {{cliente.nome}}</div>
+          <div class="conteudo-cliente-sobrenome">sobrenome: {{cliente.sobrenome}}</div>
+          <div class="conteudo-cliente-cpf">CPF: {{cliente.cpf}}</div>
+          <div class="conteudo-cliente-telefone">Telefone: {{cliente.telefone}}</div>
+          <div class="conteudo-cliente-usuarioid">ID do Usuário: {{cliente.usuario_id}}</div>
+
+
+          <button class="btn-editar-cliente" [routerLink]="['/dashboard/cliente/edicao', cliente.id]">Editar</button>
+          <button class="btn-excluir-cliente" (click)="excluirCliente(cliente.id)">Excluir</button>
+        </div>
+      }
+    </div>
+  }
+
+  @if(secaoAtual === "vendas"){
+    <div class="container-vendas">
+      <div class="busca-vendas">
+        <input type="number" placeholder="Buscar venda por ID" [(ngModel)]="buscaId" class="input-busca-venda">
+        <button (click)="buscaVenda()" class="btn-busca-venda">Buscar</button>
+      </div>
+      @for(venda of listaVendas; track venda){
+        <div class="conteudo-venda">
+          <div class="conteudo-venda-id">ID da Venda: {{venda.id}}</div>
+          <div class="conteudo-venda-cliente_id">ID do Cliente: {{venda.cliente_id}}</div>
+          <div class="conteudo-venda-clienteNome">Nome cliente: {{venda.clienteNome}}</div>
+          <div class="conteudo-venda-veiculo_id">ID do Veiculo: {{venda.veiculo_id}}</div>
+          <div class="conteudo-venda-veiculoMarca">Marca do Veiculo: {{venda.veiculoMarca}}</div>
+          <div class="conteudo-venda-veiculoModelo">Modelo do Veiculo: {{venda.veiculoModelo}}</div>
+          <div class="conteudo-venda-precoFinal">Preço Final: {{venda.precoFinal}}</div>
+          <div class="conteudo-venda-dataVenda">Data da Venda: {{venda.dataVenda}}</div>
+        </div>
+      }
+    </div>
+  }
+</div>

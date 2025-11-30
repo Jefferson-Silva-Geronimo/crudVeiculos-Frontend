@@ -1,0 +1,28 @@
+<div class="geral">
+  <div class="container">
+    <h1 class="nome-form">{{titulo}}</h1>
+    <form class="form" [formGroup]="form" (ngSubmit)="submite()">
+      <label *ngIf="clienteId" for="input-id">ID</label>
+      <input *ngIf="clienteId" type="text" class="input-id" placeholder="Digite o ID" formControlName="id" readonly>
+
+      <label for="input-nome">nome</label>
+      <input type="text" class="input-nome" placeholder="Digite o nome" formControlName="nome">
+
+      <label for="input-sobrenome">Sobrenome</label>
+      <input type="text" class="input-sobrenome" placeholder="Digite o sobrenome" formControlName="sobrenome">
+
+      <label for="input-cpf">CPF</label>
+      <input type="number" class="input-cpf" placeholder="Digite o CPF" formControlName="cpf">
+
+      <label for="input-telefone">Telefone</label>
+      <input type="text" class="input-telefone" placeholder="Digite o telefone" formControlName="telefone">
+
+      <label for="input-usuario_id">ID de Usuário</label>
+      <input type="text" class="input-usuario_id" formControlName="usuario_id" readonly>
+
+      <button type="submit" class="btn-submit" [disabled]="form.invalid">
+        Salvar
+      </button>
+    </form>
+  </div>
+</div>

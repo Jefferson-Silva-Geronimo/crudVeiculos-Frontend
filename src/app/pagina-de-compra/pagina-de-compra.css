@@ -1,0 +1,130 @@
+/* Área geral centralizada */
+.pagina-compra-geral {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  background: #f5faff;
+  min-height: 100vh;
+}
+
+/* Contêiner principal */
+.detalhes-container {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(67, 127, 217, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: fadeIn 0.4s ease;
+}
+
+/* Título */
+.titulo-pagina {
+  text-align: center;
+  font-size: 24px;
+  color: #4350D9;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+/* Card de detalhes */
+.card-detalhes {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  border: 2px solid #A7CCDB;
+  box-shadow: 0 2px 10px rgba(67, 127, 217, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: all 0.2s ease;
+}
+
+.card-detalhes:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(67, 127, 217, 0.15);
+}
+
+/* Linha de informação */
+.linha {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  padding: 6px 0;
+}
+
+/* Textos */
+.label {
+  font-weight: 600;
+  color: #437FD9;
+}
+
+.valor {
+  color: #333;
+  font-weight: 500;
+}
+
+/* Preço com destaque */
+.preco {
+  font-size: 18px;
+  color: #43D9A1;
+  font-weight: 700;
+}
+
+/* Status */
+.status {
+  font-weight: 600;
+  color: #43AED9;
+}
+
+/* Botão comprar */
+.btn-comprar {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, #437FD9, #43AED9);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: .8px;
+  transition: 0.25s ease;
+  box-shadow: 0 4px 12px rgba(67, 127, 217, 0.25);
+}
+
+.btn-comprar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(67, 127, 217, 0.35);
+  opacity: 0.95;
+}
+
+/* Animação suave */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .detalhes-container {
+    padding: 24px;
+  }
+
+  .card-detalhes {
+    padding: 20px;
+  }
+
+  .titulo-pagina {
+    font-size: 22px;
+  }
+}

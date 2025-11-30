@@ -1,0 +1,37 @@
+<div class="geral">
+  <div class="container">
+    <h1 class="titulo-login">Login</h1>
+
+    <form (ngSubmit)="onSubmit()">
+
+      <label for="input-email">Email</label>
+      <input
+        type="email"
+        id="input-email"
+        class="input-email"
+        placeholder="Digite seu email"
+        required
+        [(ngModel)]="email"
+        name="email"
+      />
+
+      <label for="input-senha">Senha</label>
+      <input
+        type="password"
+        id="input-senha"
+        class="input-senha"
+        placeholder="Digite sua senha"
+        required
+        [(ngModel)]="senha"
+        name="senha"
+      />
+
+      <div class="esqueceu-senha">
+        Não possui conta? <a [routerLink]="['/registrar']">Cadastre-se</a>
+      </div>
+
+      <button type="submit" class="btn-submit">Entrar</button>
+
+    </form>
+  </div>
+</div>
